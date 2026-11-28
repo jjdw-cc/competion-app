@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>AI 知识卡片 · 功能演示</title>
+<!-- 样式：按功能板块拆分 -->
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/layout.css" />
+<link rel="stylesheet" href="css/sidebar.css" />
+<link rel="stylesheet" href="css/recorder.css" />
+<link rel="stylesheet" href="css/overlay.css" />
+<link rel="stylesheet" href="css/card.css" />
+<link rel="stylesheet" href="css/controls.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ================= 左侧导航栏 ================= -->
+  <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <div class="sb-brand">
+      <div class="sb-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9.5h12M6 15h8"/></svg>
+      </div>
+      <div><b>拾知</b><small>AI 知识卡片</small></div>
+      <button class="icon-btn sb-close" id="closeBtn" type="button" aria-label="关闭导航">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <button class="sb-new" id="newBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      录一条新知识
+    </button>
+
+    <p class="sb-title">导航</p>
+    <ul class="nav">
+      <li><button class="nav-item active" data-page="record" data-title="录入知识" type="button">
+        <span class="drag-handle" aria-hidden="true">⋮⋮</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l3-8 4 16 3-8h5"/></svg>录入知识</button></li>
+      <li><button class="nav-item" data-page="cards" data-title="我的卡片" data-icon="🗂️" data-desc="这里会以网格形式展示你所有生成过的知识卡片" type="button">
+        <span class="drag-handle" aria-hidden="true">⋮⋮</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18"/></svg>我的卡片<span class="count">12</span></button></li>
+      <li><button class="nav-item" data-page="review" data-title="今日复习" data-icon="🔁" data-desc="根据遗忘曲线，每天推送需要复习的卡片" type="button">
+        <span class="drag-handle" aria-hidden="true">⋮⋮</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>今日复习<span class="count">3</span></button></li>
+      <li><button class="nav-item" data-page="fav" data-title="收藏夹" data-icon="⭐" data-desc="你标星的重点卡片会集中放在这里" type="button">
+        <span class="drag-handle" aria-hidden="true">⋮⋮</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>收藏夹</button></li>
+      <li><button class="nav-item" data-page="graph" data-title="知识图谱" data-icon="🕸️" data-desc="把相关的卡片自动连成一张知识网" type="button">
+        <span class="drag-handle" aria-hidden="true">⋮⋮</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="M8.3 7l7.4.6M7 8.3l2.2 7.3M16.5 10.2l-4.8 6"/></svg>知识图谱</button></li>
+    </ul>
+
+    <p class="sb-title">最近卡片</p>
+    <ul class="nav recent">
+      <li><button class="nav-item" data-page="record" data-open-card="1" data-title="录入知识" type="button"><span class="drag-handle" aria-hidden="true">⋮⋮</span><span class="dot dot-green"></span>光合作用</button></li>
+      <li><button class="nav-item" data-page="recent" data-title="注意力机制" data-icon="🧠" data-desc="示例卡片，后续接入数据后可点开查看" type="button"><span class="drag-handle" aria-hidden="true">⋮⋮</span><span class="dot dot-yellow"></span>注意力机制</button></li>
+      <li><button class="nav-item" data-page="recent" data-title="复利效应" data-icon="📈" data-desc="示例卡片，后续接入数据后可点开查看" type="button"><span class="drag-handle" aria-hidden="true">⋮⋮</span><span class="dot dot-blue"></span>复利效应</button></li>
+    </ul>
+
+    <p class="sb-title">其他</p>
+    <ul class="nav">
+      <li><button class="nav-item" data-page="settings" data-title="设置" data-icon="⚙️" data-desc="默认深度 / 趣味 / 篇幅、语音识别语言等偏好设置" type="button">
+        <span class="drag-handle" aria-hidden="true">⋮⋮</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>设置</button></li>
+      <li><button class="nav-item" data-page="help" data-title="使用说明" data-icon="📖" data-desc="1. 点麦克风说话　2. 点「说完了」等 AI 解析　3. 拖滑块调整卡片" type="button">
+        <span class="drag-handle" aria-hidden="true">⋮⋮</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17h.01"/></svg>使用说明</button></li>
+    </ul>
+
+    <div class="sb-foot">
+      <div class="avatar">学</div>
+      <div><b>学习者</b><small>已连续学习 7 天</small></div>
+    </div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+<div class="screen" id="screen">
+  <header>
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开导航">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="page-title" id="pageTitle">录入知识</div>
+    <button class="reset-btn" id="resetBtn" type="button">再录一条</button>
+  </header>
+
+  <main>
+   <div class="page">
+    <!-- 占位页 -->
+    <section class="placeholder" id="placeholder">
+      <div class="ph-icon" id="phIcon">🗂️</div>
+      <h2 id="phTitle"></h2>
+      <p id="phDesc"></p>
+    </section>
+    <!-- 录音区 -->
+    <section class="zone-record" id="zoneRecord">
+      <div class="record-box">
+        <h2>今天学到了什么？</h2>
+        <p class="sub">说一段话，AI 帮你整理成结构化知识卡片</p>
+        <!-- 录音按钮：一颗「鹅卵石」
+             .pebble-halo ×2  录音时从石头边缘向外扩散的细环（按钮本体不缩放，保证点击区域稳定）
+             .mic.pebble      按钮本尊：按下压扁、松手回弹、录音时变红
+             .pebble-shine    左上角一团模糊的白光，负责"鼓起来"的体积感
+             .pebble-face     图标层：麦克风 ⇄ 停止方块，靠透明度交叉淡入 -->
+        <div class="mic-wrap" id="micWrap">
+          <span class="pebble-halo" aria-hidden="true"></span>
+          <span class="pebble-halo pebble-halo-2" aria-hidden="true"></span>
+          <button class="mic pebble" id="micBtn" type="button" aria-label="开始录音" aria-pressed="false">
+            <span class="pebble-shine" aria-hidden="true"></span>
+            <span class="pebble-face">
+              <svg class="ico-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>
+              </svg>
+              <svg class="ico-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                <rect x="7.5" y="7.5" width="9" height="9" rx="2.2"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+        <p class="hint">点击开始录音 · 演示环境使用模拟数据</p>
+        <div class="live">
+          <div class="wave" id="wave"></div>
+          <p class="timer" id="timer">00:00</p>
+          <button class="done-btn" id="doneBtn" type="button">说完了</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 结果区 -->
+    <section class="zone-result">
+      <article class="card" id="card">
+        <div class="card-top">
+          <span class="card-tag">生物 · 植物</span>
+          <span class="card-time" id="cardTime"></span>
+        </div>
+        <h3>光合作用</h3>
+        <div class="block-item">
+          <span class="drag-handle" aria-hidden="true">⋮⋮</span>
+          <p class="transcript" id="transcript"></p>
+        </div>
+        <div class="card-body" id="cardBody">
+          <div id="bodyInner">
+            <div class="block-item">
+              <span class="drag-handle" aria-hidden="true">⋮⋮</span>
+              <p class="k-def slot" id="slotDef"></p>
+            </div>
+            <div class="block-item" id="wrapAnalogy">
+              <span class="drag-handle" aria-hidden="true">⋮⋮</span>
+              <div class="analogy slot" id="slotAnalogy" hidden></div>
+            </div>
+            <div class="block-item" id="wrapFormula">
+              <span class="drag-handle" aria-hidden="true">⋮⋮</span>
+              <div class="formula slot" id="slotFormula" hidden></div>
+            </div>
+            <ul class="points slot" id="slotPoints"></ul>
+            <div class="block-item" id="wrapNote">
+              <span class="drag-handle" aria-hidden="true">⋮⋮</span>
+              <p class="note slot" id="slotNote" hidden></p>
+            </div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span class="chip chip-blue" id="chipDepth"></span>
+          <span class="chip chip-yellow" id="chipFun"></span>
+          <span class="chip chip-green" id="chipLen"></span>
+        </div>
+      </article>
+
+      <section class="controls">
+        <h4>拖动滑块，实时改写这张卡片</h4>
+        <div class="slider-row">
+          <span class="drag-handle" aria-hidden="true">⋮⋮</span>
+          <div class="slider-main">
+            <div class="slider-label"><span>专业深度</span><b id="lblDepth"></b></div>
+            <div class="range-wrap">
+              <div class="range-track"><div class="range-fill" id="fillDepth"></div></div>
+              <input class="range" id="rangeDepth" data-key="depth" type="range" min="0" max="100" value="50" />
+            </div>
+            <div class="ticks" id="ticksDepth"></div>
+          </div>
+        </div>
+        <div class="slider-row">
+          <span class="drag-handle" aria-hidden="true">⋮⋮</span>
+          <div class="slider-main">
+            <div class="slider-label"><span>趣味程度</span><b id="lblFun"></b></div>
+            <div class="range-wrap">
+              <div class="range-track"><div class="range-fill" id="fillFun"></div></div>
+              <input class="range" id="rangeFun" data-key="fun" type="range" min="0" max="100" value="50" />
+            </div>
+            <div class="ticks" id="ticksFun"></div>
+          </div>
+        </div>
+        <div class="slider-row">
+          <span class="drag-handle" aria-hidden="true">⋮⋮</span>
+          <div class="slider-main">
+            <div class="slider-label"><span>篇幅长短</span><b id="lblLen"></b></div>
+            <div class="range-wrap">
+              <div class="range-track"><div class="range-fill" id="fillLen"></div></div>
+              <input class="range" id="rangeLen" data-key="len" type="range" min="0" max="100" value="50" />
+            </div>
+            <div class="ticks" id="ticksLen"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+   </div>
+  </main>
+
+  <div class="overlay" id="overlay">
+    <div class="parse-box">
+      <div class="dots"><span></span><span></span><span></span></div>
+      <p class="parse-step" id="parseStep">正在识别语音…</p>
+      <div class="parse-bar"><span id="parseBar"></span></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+</div><!-- /.app -->
+
+<!-- 脚本：按功能板块拆分（顺序有依赖，请勿随意调整） -->
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/pebble.js"></script>
+<script src="js/recorder.js"></script>
+<script src="js/parser.js"></script>
+<script src="js/card.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/nav.js"></script>
+</body>
+</html>

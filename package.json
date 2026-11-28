@@ -1,0 +1,14 @@
+{
+  "name": "voice-knowledge-card",
+  "version": "1.0.0",
+  "private": true,
+  "description": "拾知 · AI 知识卡片：录音 / 导入录音文件 -> 语音识别 -> 大模型生成知识卡片",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  }
+}

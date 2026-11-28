@@ -1,0 +1,147 @@
+/* ================= 滑块控制面板 ================= */
+.controls {
+  margin-top: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 16px 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.controls h4 {
+  margin: 0 0 10px;
+  padding-left: 20px;
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.slider-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 10px 8px 12px 2px;
+  margin-bottom: 4px;
+  border-radius: var(--radius-md);
+  transition: background-color 150ms ease;
+}
+
+.slider-row:hover {
+  background: var(--hover);
+}
+
+.slider-row:hover > .drag-handle {
+  opacity: 1;
+}
+
+.slider-row > .drag-handle {
+  margin-top: 4px;
+}
+
+.slider-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.slider-label b {
+  color: var(--blue);
+  background: var(--blue-bg);
+  font-weight: 500;
+  font-size: 12px;
+  padding: 1px 6px;
+  border-radius: var(--radius-md);
+}
+
+/* 无渐变纯色进度轨道 + Range */
+.range-wrap {
+  position: relative;
+  height: 18px;
+  display: flex;
+  align-items: center;
+}
+
+.range-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.range-fill {
+  height: 100%;
+  width: 50%;
+  background: var(--blue);
+}
+
+.range {
+  position: relative;
+  z-index: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.range:focus-visible {
+  border-radius: var(--radius-md);
+}
+
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 2px solid var(--blue);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.range:active::-webkit-slider-thumb {
+  background: var(--active);
+}
+
+.range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 2px solid var(--blue);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+.range:active::-moz-range-thumb {
+  background: var(--active);
+}
+
+.ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ticks span.on {
+  color: var(--text);
+  font-weight: 600;
+}

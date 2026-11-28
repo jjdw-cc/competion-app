@@ -1,0 +1,300 @@
+/* ================= 录音区 ================= */
+.zone-record {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 8vh;
+}
+
+.record-box {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 44px 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.zone-record h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.zone-record .sub {
+  margin: 0 0 36px;
+  color: var(--text-2);
+  font-size: 13.5px;
+}
+
+/* ---------- 录音按钮：一颗会呼吸的「鹅卵石」 ---------- */
+.mic-wrap {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+/* 录音时的两层呼吸光晕，错峰扩散 */
+.pebble-halo {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 120px;
+  height: 106px;
+  border-radius: 50%;
+  border: 1px solid rgba(235, 87, 87, 0.34);
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.listening .pebble-halo {
+  animation: pebble-halo 3s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+.listening .pebble-halo-2 {
+  animation-delay: 1.5s;
+}
+
+@keyframes pebble-halo {
+  0% { opacity: 0.7; transform: scale(1); }
+  70% { opacity: 0; transform: scale(1.3); }
+  100% { opacity: 0; transform: scale(1.3); }
+}
+
+.mic.pebble {
+  position: relative;
+  z-index: 2;
+  width: 120px;
+  height: 106px;
+  padding: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e9e6e0;
+  /* 四个角半径各不相同 → 有机形状，不会像标准圆角按钮那么"工业" */
+  border-radius: 48% 52% 46% 54% / 54% 50% 50% 46%;
+  background: #f4f2ee;
+  color: var(--text);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  /* 四层阴影叠出体积（没有渐变的前提下，这是最便宜的"球面"做法）：
+     ① 顶部 1px 白  = 边缘受光
+     ② 底部内阴影   = 收进去的肚子
+     ③ 大范围外投影 = 落在纸面上的影子
+     ④ 近处小投影   = 与纸面的接触感 */
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 -12px 18px -12px rgba(55, 53, 47, 0.22) inset,
+    0 16px 30px -14px rgba(55, 53, 47, 0.26),
+    0 3px 8px -5px rgba(55, 53, 47, 0.14);
+  /* 松手时用 340ms 的弹性曲线（y 值 1.5 > 1 会产生过冲）→ 自动"弹"回来；
+     按下时改用 110ms（见下方 .is-pressing），保证跟手 */
+  transition:
+    transform 340ms cubic-bezier(0.2, 1.5, 0.36, 1),
+    border-radius 340ms cubic-bezier(0.2, 1.5, 0.36, 1),
+    box-shadow 340ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease;
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .mic.pebble:hover {
+    background: #f0ede8;
+    transform: translateY(-2px) scale(1.015);
+  }
+}
+
+/* 按下：压扁 + 圆角变形，松开靠弹性曲线回弹 */
+.mic.pebble.is-pressing,
+.mic.pebble:active {
+  transform: translateY(2px) scale(0.94, 0.88);
+  border-radius: 55% 45% 47% 53% / 45% 55% 45% 55%;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 -6px 12px -10px rgba(55, 53, 47, 0.2) inset,
+    0 6px 12px -9px rgba(55, 53, 47, 0.2),
+    0 1px 3px -2px rgba(55, 53, 47, 0.1);
+  transition-duration: 110ms;
+}
+
+.mic.pebble:focus-visible {
+  outline: 2px solid rgba(46, 170, 220, 0.45);
+  outline-offset: 4px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 -12px 18px -12px rgba(55, 53, 47, 0.22) inset,
+    0 16px 30px -14px rgba(55, 53, 47, 0.26);
+}
+
+/* 顶部高光：一团虚化的白，撑出鼓起的表面 */
+.pebble-shine {
+  position: absolute;
+  top: 12px;
+  left: 26px;
+  width: 40px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  filter: blur(7px);
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 220ms ease, transform 340ms cubic-bezier(0.2, 1.5, 0.36, 1);
+}
+
+.mic.pebble.is-pressing .pebble-shine,
+.mic.pebble:active .pebble-shine {
+  opacity: 0.55;
+  transform: translateY(3px) scale(1.06);
+}
+
+.pebble-face {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.pebble-face svg {
+  grid-area: 1 / 1;
+  width: 33px;
+  height: 33px;
+  transition: opacity 180ms ease, transform 300ms cubic-bezier(0.2, 1.5, 0.36, 1);
+}
+
+.ico-stop {
+  opacity: 0;
+  transform: scale(0.55);
+}
+
+.listening .ico-mic {
+  opacity: 0;
+  transform: scale(0.55);
+}
+
+.listening .ico-stop {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 按下的水波：一团柔化的墨渍，压在图标下层 */
+.pebble-ripple {
+  position: absolute;
+  z-index: 1;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: rgba(55, 53, 47, 0.14);
+  filter: blur(7px);
+  pointer-events: none;
+  animation: pebble-ripple 560ms ease-out forwards;
+}
+
+@keyframes pebble-ripple {
+  from { transform: scale(0.8); opacity: 0.7; }
+  to { transform: scale(7); opacity: 0; }
+}
+
+/* 录音中：转成暖红，靠外部光晕呼吸（按钮本体保持静止，点击区域稳定） */
+.listening .mic.pebble {
+  background: #fdeeee;
+  border-color: rgba(235, 87, 87, 0.38);
+  color: var(--red);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 -14px 20px -12px rgba(235, 87, 87, 0.3) inset,
+    0 16px 30px -14px rgba(235, 87, 87, 0.3),
+    0 3px 8px -5px rgba(235, 87, 87, 0.14);
+}
+
+.listening .pebble-shine {
+  opacity: 0.7;
+}
+
+.hint {
+  margin: 26px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.live {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 26px;
+}
+
+.listening .live {
+  display: flex;
+}
+
+.listening .hint {
+  display: none;
+}
+
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 36px;
+}
+
+.wave i {
+  width: 3px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--red);
+  opacity: 0.7;
+  transition: height 120ms ease;
+}
+
+.timer {
+  margin: 10px 0 18px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.done-btn {
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--blue);
+  background: var(--blue-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 8px 24px;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.done-btn:hover {
+  background: var(--hover);
+}
+
+.done-btn:active {
+  background: var(--active);
+}
+
+/* 出卡片后录音区收起 */
+.has-card .zone-record {
+  display: none;
+}
